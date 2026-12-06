@@ -29,7 +29,7 @@
         input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
         button { background: var(--accent); color: white; border: none; padding: 12px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.2s; }
         button:hover { background: #059669; }
-        .result-box { margin-top: 1.5rem; padding: 1.2rem; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; display: none; }
+        .result-box { margin-top: 1.5rem; padding: 1.2rem; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; display: none; white-space: pre-line; font-weight: 500; }
         .question { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
         footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.9rem; }
         .tooltip { border-bottom: 1px dashed var(--primary); cursor: help; color: var(--primary); font-weight: 600; }
@@ -51,7 +51,6 @@
 
 <div class="container">
 
-    <!-- Раздел 1: Теория -->
     <section id="theory">
         <h2>1. База знаний: с чего начать путь инвестора</h2>
         <p>Прежде чем покупать ценные бумаги, важно навести порядок в личных финансах и создать резерв. Используйте базовые инструменты по степени возрастания риска:</p>
@@ -79,7 +78,6 @@
         </div>
     </section>
 
-    <!-- Раздел 2: Калькулятор бюджета -->
     <section id="budget">
         <h2>2. Калькулятор бюджета по правилу «50/30/20»</h2>
         <p>Введите ваш ежемесячный доход, чтобы рассчитать оптимальное распределение средств и размер финансовой подушки безопасности.</p>
@@ -87,11 +85,10 @@
             <label for="income">Ежемесячный доход после вычета налогов (руб.):</label>
             <input type="number" id="income" value="40000" min="1000">
         </div>
-        <button onclick="calcBudget()">Рассчитать бюджет</button>
+        <button type="button" id="btnBudget">Рассчитать бюджет</button>
         <div id="budgetResult" class="result-box"></div>
     </section>
 
-    <!-- Раздел 3: Калькулятор сложного процента -->
     <section id="invest">
         <h2>3. Инвестиционный калькулятор сложного процента и инфляции</h2>
         <p>Оцените эффект <span class="tooltip" title="Капитализация — присоединение начисленных процентов к основной сумме вклада">капитализации</span> и влияние инфляции на реальную покупательную способность капитала.</p>
@@ -117,11 +114,10 @@
                 <input type="number" id="inflation" value="8" min="0" max="50">
             </div>
         </div>
-        <button onclick="calcInvest()">Рассчитать капитал</button>
+        <button type="button" id="btnInvest">Рассчитать капитал</button>
         <div id="investResult" class="result-box"></div>
     </section>
 
-    <!-- Раздел 4: Тест на риск-профиль -->
     <section id="risk">
         <h2>4. Тест: Определение риск-профиля инвестора</h2>
         <div class="question">
@@ -156,7 +152,7 @@
                 <option value="3">Максимальная доходность на долгосрочном горизонте</option>
             </select>
         </div>
-        <button onclick="calcRisk()">Узнать мой риск-профиль</button>
+        <button type="button" id="btnRisk">Узнать мой риск-профиль</button>
         <div id="riskResult" class="result-box"></div>
     </section>
 
@@ -171,16 +167,21 @@
         return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' руб.';
     }
 
-    function calcBudget() {
-        const inc = parseFloat(document.getElementById('income').value);
-        if (isNaN(inc) || inc <= 0) return alert('Введите корректный доход!');
-        const needs = inc * 0.5;
-        const wants = inc * 0.3;
-        const goals = inc * 0.2;
-        const res = document.getElementById('budgetResult');
+    document.getElementById('btnBudget').addEventListener('click', function() {
+        var inc = parseFloat(document.getElementById('income').value);
+        if (isNaN(inc) || inc <= 0) {
+            alert('Введите корректный доход!');
+            return;
+        }
+        var needs = inc * 0.5;
+        var wants = inc * 0.3;
+        var goals = inc * 0.2;
+        var res = document.getElementById('budgetResult');
         res.style.display = 'block';
-        res.innerHTML = `
-            <strong>Рекомендуемое распределение бюджета:</strong><br>
-            • 50% Обязательные нужды: <strong>${formatRub(needs)}</strong><br>
-            • 30% Желания и переменные расходы: <strong>${formatRub(wants)}</strong><br>
-            • 20% Финансовые цели (накопления и инвестиции): <strong>${formatRub(goals)}</strong><br><br>
+        res.textContent = 'Рекомендуемое распределение бюджета:\n' +
+            '• 50% Обязательные нужды: ' + formatRub(needs) + '\n' +
+            '• 30% Желания и переменные расходы: ' + formatRub(wants) + '\n' +
+            '• 20% Финансовые цели (накопления и инвестиции): ' + formatRub(goals) + '\n\n' +
+            'Рекомендуемая подушка безопасности (на 3–6 месяцев): от ' + formatRub(needs * 3) + ' до ' + formatRub(needs * 6) + '.';
+    });
+
