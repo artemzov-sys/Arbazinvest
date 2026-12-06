@@ -1,153 +1,139 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ФинГрамотность — Основы инвестирования</title>
-    <style>
-        :root { --primary: #1e3a8a; --accent: #10b981; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-        header { background: var(--primary); color: white; padding: 1.5rem 2rem; text-align: center; }
-        nav { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; background: #172554; padding: 10px; position: sticky; top: 0; z-index: 100; }
-        nav a { color: white; text-decoration: none; font-weight: 500; padding: 6px 12px; border-radius: 6px; }
-        nav a:hover { background: var(--accent); }
-        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
-        section { background: var(--card); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 2rem; }
-        h2 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 0; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .card { background: #f1f5f9; padding: 1.2rem; border-radius: 8px; border-left: 4px solid var(--primary); }
-        .card h3 { margin-top: 0; color: var(--primary); }
-        .form-group { margin-bottom: 1rem; }
-        label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
-        input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
-        button { background: var(--accent); color: white; border: none; padding: 12px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
-        button:hover { background: #059669; }
-        .result-box { margin-top: 1.5rem; padding: 1.2rem; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; display: none; white-space: pre-line; font-weight: 500; }
-        .question { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
-        footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.9rem; }
-        .tooltip { border-bottom: 1px dashed var(--primary); cursor: help; color: var(--primary); font-weight: 600; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инвестиции и финансовая грамотность</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+  body { background: #0b1120; color: #f8fafc; margin: 0; padding: 0; line-height: 1.6; }
+  header { background: radial-gradient(circle at top right, #1e293b 0%, #090d16 100%); padding: 60px 20px 50px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.35); }
+  .pill { display: inline-block; background: linear-gradient(90deg, rgba(212,175,55,0.15), rgba(245,158,11,0.15)); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 6px 18px; border-radius: 30px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 18px; }
+  header h1 { margin: 0 auto; max-width: 780px; font-size: 36px; font-weight: 800; background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.25; }
+  header p { margin: 16px auto 0; max-width: 620px; color: #94a3b8; font-size: 17px; }
+  nav { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); padding: 14px; text-align: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  nav a { color: #cbd5e1; text-decoration: none; margin: 0 10px; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 8px; transition: 0.25s; }
+  nav a:hover { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+  .box { max-width: 960px; margin: 34px auto; background: #111827; padding: 36px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.08); }
+  h2 { color: #f8fafc; margin-top: 0; font-size: 23px; display: flex; align-items: center; gap: 12px; }
+  h2 span { color: #fbbf24; font-size: 14px; background: rgba(251,191,36,0.12); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(251,191,36,0.3); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 22px; }
+  .card { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); padding: 22px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; transition: 0.3s; position: relative; overflow: hidden; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(251,191,36,0.45); }
+  .card b { color: #fbbf24; font-size: 17px; display: block; margin-bottom: 10px; }
+  .card p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .tag { display: inline-block; margin-top: 12px; font-size: 11px; color: #34d399; background: rgba(16,185,129,0.12); padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  input, select { width: 100%; padding: 13px 15px; border: 1px solid #334155; border-radius: 10px; font-size: 16px; background: #0f172a; color: #ffffff; transition: 0.2s; }
+  input:focus, select:focus { outline: none; border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.15); }
+  button { background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); color: #090d16; border: none; padding: 15px 32px; font-size: 15px; font-weight: 800; border-radius: 10px; cursor: pointer; margin-top: 22px; letter-spacing: 0.3px; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); transition: 0.25s; }
+  button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(245, 158, 11, 0.4); }
+  .res { margin-top: 22px; padding: 22px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.35); border-left: 4px solid #10b981; border-radius: 12px; font-size: 15px; line-height: 1.8; display: none; color: #ecfdf5; }
+  .bar { display: flex; height: 12px; border-radius: 8px; overflow: hidden; margin-top: 14px; background: #1e293b; }
+  footer { background: #070b14; color: #94a3b8; text-align: center; padding: 45px 20px; margin-top: 60px; border-top: 1px solid rgba(251,191,36,0.25); }
+  footer b { color: #f8fafc; font-size: 17px; display: block; margin-bottom: 6px; }
+  footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+</style>
 </head>
 <body>
+
 <header>
-    <h1>ФинГрамотность и Инвестиции</h1>
-    <p>Интерактивная образовательная платформа для начинающих инвесторов</p>
+  <div class="pill">Индивидуальный учебный проект • 10 класс</div>
+  <h1>Управление личными финансами и основы инвестирования</h1>
+  <p>Интерактивный образовательный комплекс: аналитика бюджета, моделирование сложного процента и оценка риск-профиля</p>
 </header>
+
 <nav>
-    <a href="#theory">База знаний</a>
-    <a href="#budget">Калькулятор бюджета</a>
-    <a href="#invest">Калькулятор сложного процента</a>
-    <a href="#risk">Тест на риск-профиль</a>
+  <a href="#theory">Инструменты</a>
+  <a href="#budget">Бюджет 50/30/20</a>
+  <a href="#invest">Сложный процент</a>
+  <a href="#risk">Риск-профиль</a>
 </nav>
-<div class="container">
-    <section id="theory">
-        <h2>1. База знаний: с чего начать путь инвестора</h2>
-        <p>Прежде чем покупать ценные бумаги, важно навести порядок в личных финансах и создать резерв. Используйте базовые инструменты по степени возрастания риска:</p>
-        <div class="grid">
-            <div class="card">
-                <h3>Банковский вклад</h3>
-                <p><strong>Риск:</strong> Минимальный (страхование до 1,4 млн ₽).</p>
-                <p><strong>Суть:</strong> Передача денег банку под фиксированный процент. Подходит для хранения финансовой подушки безопасности (3–6 месячных расходов).</p>
-            </div>
-            <div class="card">
-                <h3>Облигации (ОФЗ и корпоративные)</h3>
-                <p><strong>Риск:</strong> Низкий / умеренный.</p>
-                <p><strong>Суть:</strong> Вы даете деньги в долг государству или компании и получаете регулярный купонный доход выше ставки по вкладам.</p>
-            </div>
-            <div class="card">
-                <h3>Акции</h3>
-                <p><strong>Риск:</strong> Высокий (<span class="tooltip" title="Волатильность — колебания рыночной цены актива во времени">волатильность</span>).</p>
-                <p><strong>Суть:</strong> Покупка доли в бизнесе. Доход формируется за счет роста цены акции и выплаты дивидендов.</p>
-            </div>
-            <div class="card">
-                <h3>ИИС (Индивидуальный инвестсчет)</h3>
-                <p><strong>Преимущество:</strong> Налоговые льготы от государства.</p>
-                <p><strong>Суть:</strong> Специальный брокерский счет, позволяющий получать налоговый вычет и освобождать доход от НДФЛ при долгосрочном владении.</p>
-            </div>
-        </div>
-    </section>
-    <section id="budget">
-        <h2>2. Калькулятор бюджета по правилу «50/30/20»</h2>
-        <div class="form-group">
-            <label for="income">Ежемесячный доход после вычета налогов (руб.):</label>
-            <input type="number" id="income" value="40000" min="1000">
-        </div>
-        <button type="button" onclick="runBudget()">Рассчитать бюджет</button>
-        <div id="budgetResult" class="result-box"></div>
-    </section>
 
-    <section id="invest">
-        <h2>3. Инвестиционный калькулятор сложного процента и инфляции</h2>
-        <div class="grid">
-            <div class="form-group"><label>Стартовый капитал (руб.):</label><input type="number" id="startCap" value="50000"></div>
-            <div class="form-group"><label>Ежемесячное пополнение (руб.):</label><input type="number" id="monthlyAdd" value="5000"></div>
-            <div class="form-group"><label>Годовая доходность (%):</label><input type="number" id="rate" value="12"></div>
-            <div class="form-group"><label>Срок инвестирования (лет):</label><input type="number" id="years" value="10"></div>
-            <div class="form-group"><label>Ожидаемая годовая инфляция (%):</label><input type="number" id="inflation" value="8"></div>
-        </div>
-        <button type="button" onclick="runInvest()">Рассчитать капитал</button>
-        <div id="investResult" class="result-box"></div>
-    </section>
-
-    <section id="risk">
-        <h2>4. Тест: Определение риск-профиля инвестора</h2>
-        <div class="question">
-            <label>1. На какой срок вы готовы вложить средства без необходимости их изъятия?</label>
-            <select id="q1"><option value="1">До 1 года</option><option value="2">От 1 до 5 лет</option><option value="3">Более 5 лет</option></select>
-        </div>
-        <div class="question">
-            <label>2. Какой опыт в инвестициях у вас уже есть?</label>
-            <select id="q2"><option value="1">Только банковские вклады и накопительные счета</option><option value="2">Покупал облигации или паи фондов</option><option value="3">Активно инвестирую в акции</option></select>
-        </div>
-        <div class="question">
-            <label>3. Как вы поступите, если стоимость вашего портфеля снизится на 20% за месяц?</label>
-            <select id="q3"><option value="1">Срочно продам все активы</option><option value="2">Пережду падение рынка</option><option value="3">Докупилю подешевевшие активы</option></select>
-        </div>
-        <div class="question">
-            <label>4. Какая финансовая цель для вас в приоритете?</label>
-            <select id="q4"><option value="1">Сохранить деньги от инфляции</option><option value="2">Сбалансированный рост капитала</option><option value="3">Максимальная доходность</option></select>
-        </div>
-        <button type="button" onclick="runRisk()">Узнать мой риск-профиль</button>
-        <div id="riskResult" class="result-box"></div>
-    </section>
+<div class="box" id="theory">
+  <h2><span>01</span> База знаний: финансовые инструменты</h2>
+  <div class="grid">
+    <div class="card"><b>Банковский вклад</b><p>Страхование АСВ до 1,4 млн руб. Идеальный инструмент для хранения ликвидной подушки безопасности на 3–6 месяцев.</p><div class="tag">Минимальный риск</div></div>
+    <div class="card"><b>Облигации (ОФЗ)</b><p>Долговые ценные бумаги с фиксированным купонным доходом выше банковских депозитов.</p><div class="tag">Умеренный риск</div></div>
+    <div class="card"><b>Акции компаний</b><p>Доля в бизнесе. Потенциал высокой доходности за счет роста курсовой стоимости и дивидендов.</p><div class="tag">Высокая доходность</div></div>
+    <div class="card"><b>Индивидуальный ИИС</b><p>Специальный брокерский счет с государственными налоговыми вычетами для долгосрочного капитала.</p><div class="tag">Налоговые льготы</div></div>
+  </div>
+</div>
+<div class="box" id="budget">
+  <h2><span>02</span> Калькулятор бюджета (правило 50/30/20)</h2>
+  <label>Ежемесячный доход после вычета налогов (руб.):</label>
+  <input type="number" id="inc" value="40000">
+  <button onclick="calc1()">Рассчитать структуру бюджета</button>
+  <div id="out1" class="res"></div>
 </div>
 
-<footer>Индивидуальный учебный проект ученика 10Б класса МБОУ «Лицей №129» Семенова Артёма Романовича • Барнаул, 2027</footer>
+<div class="box" id="invest">
+  <h2><span>03</span> Калькулятор сложного процента и инфляции</h2>
+  <div class="grid">
+    <div><label>Стартовый капитал (руб.):</label><input type="number" id="p" value="50000"></div>
+    <div><label>Пополнение в месяц (руб.):</label><input type="number" id="pmt" value="5000"></div>
+    <div><label>Доходность (% годовых):</label><input type="number" id="r" value="12"></div>
+    <div><label>Срок инвестирования (лет):</label><input type="number" id="t" value="10"></div>
+    <div><label>Ожидаемая инфляция (% в год):</label><input type="number" id="inf" value="8"></div>
+  </div>
+  <button onclick="calc2()">Смоделировать рост капитала</button>
+  <div id="out2" class="res"></div>
+</div>
+
+<div class="box" id="risk">
+  <h2><span>04</span> Определение риск-профиля инвестора</h2>
+  <label>1. На какой срок вы готовы разместить капитал без изъятия?</label>
+  <select id="q1"><option value="1">До 1 года</option><option value="2">От 1 до 5 лет</option><option value="3">Более 5 лет</option></select>
+  <label>2. Ваш практический опыт в инвестициях:</label>
+  <select id="q2"><option value="1">Только банковские вклады</option><option value="2">Облигации и биржевые фонды</option><option value="3">Активная торговля акциями</option></select>
+  <label>3. Ваша реакция на просадку портфеля на 20% за месяц:</label>
+  <select id="q3"><option value="1">Зафиксирую убыток и продам активы</option><option value="2">Сохраняю спокойствие и пережду спад</option><option value="3">Использую падение цен для докупки</option></select>
+  <label>4. Главная цель инвестирования:</label>
+  <select id="q4"><option value="1">Защита сбережений от инфляции</option><option value="2">Сбалансированный прирост капитала</option><option value="3">Максимальная доходность на длинной дистанции</option></select>
+  <button onclick="calc3()">Определить мой риск-профиль</button>
+  <div id="out3" class="res"></div>
+</div>
+
+<footer>
+  <b>Семенов Артём Романович</b>
+  МБОУ «Лицей №129» им. Сибирского батальона 27-й стрелковой дивизии, 10Б класс<br>
+  Телефон для связи: <a href="tel:+79132621730">+7 (913) 262-17-30</a><br><br>
+  <span style="font-size: 13px; color: #64748b;">г. Барнаул • Индивидуальный учебный проект • 2027</span>
+</footer>
 
 <script>
-function fmt(n) { return n.toLocaleString('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' руб.'; }
+function f(n) { return Math.round(n).toLocaleString('ru-RU') + ' руб.'; }
 
-function runBudget() {
-    var inc = parseFloat(document.getElementById('income').value);
-    if (!inc || inc <= 0) return alert('Введите корректный доход!');
-    var res = document.getElementById('budgetResult');
-    res.style.display = 'block';
-    res.textContent = 'Рекомендуемое распределение бюджета:\n• 50% Обязательные нужды: ' + fmt(inc*0.5) + '\n• 30% Желания: ' + fmt(inc*0.3) + '\n• 20% Финансовые цели: ' + fmt(inc*0.2) + '\n\nПодушка безопасности (на 3–6 мес.): от ' + fmt(inc*1.5) + ' до ' + fmt(inc*3) + '.';
+function calc1() {
+  var x = Number(document.getElementById('inc').value);
+  var b = document.getElementById('out1');
+  b.style.display = 'block';
+  b.innerHTML = '• <b>50% Обязательные нужды:</b> ' + f(x*0.5) + '<br>• <b>30% Желания и комфорт:</b> ' + f(x*0.3) + '<br>• <b>20% Инвестиции и накопления:</b> ' + f(x*0.2) + '<br><br><b>Рекомендуемая подушка безопасности (3–6 мес.):</b> от ' + f(x*1.5) + ' до ' + f(x*3) + '<div class="bar"><div style="width:50%;background:#3b82f6"></div><div style="width:30%;background:#fbbf24"></div><div style="width:20%;background:#10b981"></div></div>';
 }
 
-function runInvest() {
-    var P = parseFloat(document.getElementById('startCap').value) || 0;
-    var PMT = parseFloat(document.getElementById('monthlyAdd').value) || 0;
-    var r = (parseFloat(document.getElementById('rate').value) || 0) / 100;
-    var t = parseFloat(document.getElementById('years').value) || 1;
-    var inf = (parseFloat(document.getElementById('inflation').value) || 0) / 100;
-    var total = P, mRate = r / 12, months = t * 12;
-    for (var i = 0; i < months; i++) { total = (total + PMT) * (1 + mRate); }
-    var inv = P + PMT * months;
-    var real = total / Math.pow(1 + inf, t);
-    var res = document.getElementById('investResult');
-    res.style.display = 'block';
-    res.textContent = 'Результаты расчета через ' + t + ' лет:\n• Итоговый капитал: ' + fmt(total) + '\n• Личные вложения: ' + fmt(inv) + '\n• Доход от процентов: ' + fmt(total - inv) + '\n• Реальная стоимость (с учетом инфляции ' + Math.round(inf*100) + '%): ' + fmt(real);
+function calc2() {
+  var P = Number(document.getElementById('p').value);
+  var PMT = Number(document.getElementById('pmt').value);
+  var r = Number(document.getElementById('r').value) / 100;
+  var t = Number(document.getElementById('t').value);
+  var inf = Number(document.getElementById('inf').value) / 100;
+  var sum = P;
+  for (var i = 0; i < t * 12; i++) { sum = (sum + PMT) * (1 + r / 12); }
+  var own = P + PMT * t * 12;
+  var real = sum / Math.pow(1 + inf, t);
+  var b = document.getElementById('out2');
+  b.style.display = 'block';
+  b.innerHTML = '• <b>Итоговый капитал через ' + t + ' лет:</b> ' + f(sum) + '<br>• <b>Ваши личные вложения:</b> ' + f(own) + '<br>• <b>Доход от сложного процента:</b> ' + f(sum - own) + '<br>• <b>Покупательная способность (с учетом инфляции ' + Math.round(inf*100) + '%):</b> ' + f(real);
 }
 
-function runRisk() {
-    var s = (+document.getElementById('q1').value) + (+document.getElementById('q2').value) + (+document.getElementById('q3').value) + (+document.getElementById('q4').value);
-    var p = s <= 6 ? 'Консервативный профиль (85–90% вклады и ОФЗ, до 15% акции).' : s <= 9 ? 'Умеренный профиль (40–50% облигации, 50–60% акции).' : 'Агрессивный профиль (80–100% акции и высокодоходные облигации).';
-    var res = document.getElementById('riskResult');
-    res.style.display = 'block';
-    res.textContent = 'Ваш результат (' + s + ' из 12 баллов): ' + p;
+function calc3() {
+  var s = Number(document.getElementById('q1').value) + Number(document.getElementById('q2').value) + Number(document.getElementById('q3').value) + Number(document.getElementById('q4').value);
+  var txt = s <= 6 ? 'Консервативный профиль (85% вклады и ОФЗ, 15% акции).' : s <= 9 ? 'Умеренный профиль (50% облигации, 50% акции).' : 'Агрессивный профиль (85% акции, 15% облигации).';
+  var b = document.getElementById('out3');
+  b.style.display = 'block';
+  b.innerHTML = '<b>Результат тестирования (' + s + ' из 12 баллов):</b> ' + txt;
 }
 </script>
+
 </body>
 </html>
