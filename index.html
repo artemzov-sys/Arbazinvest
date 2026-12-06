@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФинГрамотность — Основы инвестирования</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+        header { background: var(--primary); color: white; padding: 1.5rem 2rem; text-align: center; }
+        nav { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; background: #172554; padding: 10px; position: sticky; top: 0; z-index: 100; }
+        nav a { color: white; text-decoration: none; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: 0.2s; }
+        nav a:hover { background: var(--accent); }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        section { background: var(--card); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        h2 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .card { background: #f1f5f9; padding: 1.2rem; border-radius: 8px; border-left: 4px solid var(--primary); }
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+        input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        button { background: var(--accent); color: white; border: none; padding: 12px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #059669; }
+        .result-box { margin-top: 1.5rem; padding: 1.2rem; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; display: none; }
+        .question { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+        footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.9rem; }
+        .tooltip { border-bottom: 1px dashed var(--primary); cursor: help; color: var(--primary); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ФинГрамотность и Инвестиции</h1>
+    <p>Интерактивная образовательная платформа для начинающих инвесторов</p>
+</header>
+
+<nav>
+    <a href="#theory">База знаний</a>
+    <a href="#budget">Калькулятор бюджета</a>
+    <a href="#invest">Калькулятор сложного процента</a>
+    <a href="#risk">Тест на риск-профиль</a>
+</nav>
+
+<div class="container">
+
+    <!-- Раздел 1: Теория -->
+    <section id="theory">
+        <h2>1. База знаний: с чего начать путь инвестора</h2>
+        <p>Прежде чем покупать ценные бумаги, важно навести порядок в личных финансах и создать резерв. Используйте базовые инструменты по степени возрастания риска:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Банковский вклад</h3>
+                <p><strong>Риск:</strong> Минимальный (страхование до 1,4 млн ₽).</p>
+                <p><strong>Суть:</strong> Передача денег банку под фиксированный процент. Подходит для хранения финансовой подушки безопасности (3–6 месячных расходов).</p>
+            </div>
+            <div class="card">
+                <h3>Облигации (ОФЗ и корпоративные)</h3>
+                <p><strong>Риск:</strong> Низкий / умеренный.</p>
+                <p><strong>Суть:</strong> Вы даете деньги в долг государству или компании и получаете регулярный купонный доход выше ставки по вкладам.</p>
+            </div>
+            <div class="card">
+                <h3>Акции</h3>
+                <p><strong>Риск:</strong> Высокий (<span class="tooltip" title="Волатильность — колебания рыночной цены актива во времени">волатильность</span>).</p>
+                <p><strong>Суть:</strong> Покупка доли в бизнесе. Доход формируется за счет роста цены акции и выплаты дивидендов.</p>
+            </div>
+            <div class="card">
+                <h3>ИИС (Индивидуальный инвестсчет)</h3>
+                <p><strong>Преимущество:</strong> Налоговые льготы от государства.</p>
+                <p><strong>Суть:</strong> Специальный брокерский счет, позволяющий получать налоговый вычет и освобождать доход от НДФЛ при долгосрочном владении.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел 2: Калькулятор бюджета -->
+    <section id="budget">
+        <h2>2. Калькулятор бюджета по правилу «50/30/20»</h2>
+        <p>Введите ваш ежемесячный доход, чтобы рассчитать оптимальное распределение средств и размер финансовой подушки безопасности.</p>
+        <div class="form-group">
+            <label for="income">Ежемесячный доход после вычета налогов (руб.):</label>
+            <input type="number" id="income" value="40000" min="1000">
+        </div>
+        <button onclick="calcBudget()">Рассчитать бюджет</button>
+        <div id="budgetResult" class="result-box"></div>
+    </section>
+
+    <!-- Раздел 3: Калькулятор сложного процента -->
+    <section id="invest">
+        <h2>3. Инвестиционный калькулятор сложного процента и инфляции</h2>
+        <p>Оцените эффект <span class="tooltip" title="Капитализация — присоединение начисленных процентов к основной сумме вклада">капитализации</span> и влияние инфляции на реальную покупательную способность капитала.</p>
+        <div class="grid">
+            <div class="form-group">
+                <label>Стартовый капитал (руб.):</label>
+                <input type="number" id="startCap" value="50000" min="0">
+            </div>
+            <div class="form-group">
+                <label>Ежемесячное пополнение (руб.):</label>
+                <input type="number" id="monthlyAdd" value="5000" min="0">
+            </div>
+            <div class="form-group">
+                <label>Годовая доходность (%):</label>
+                <input type="number" id="rate" value="12" min="1" max="100">
+            </div>
+            <div class="form-group">
+                <label>Срок инвестирования (лет):</label>
+                <input type="number" id="years" value="10" min="1" max="50">
+            </div>
+            <div class="form-group">
+                <label>Ожидаемая годовая инфляция (%):</label>
+                <input type="number" id="inflation" value="8" min="0" max="50">
+            </div>
+        </div>
+        <button onclick="calcInvest()">Рассчитать капитал</button>
+        <div id="investResult" class="result-box"></div>
+    </section>
+
+    <!-- Раздел 4: Тест на риск-профиль -->
+    <section id="risk">
+        <h2>4. Тест: Определение риск-профиля инвестора</h2>
+        <div class="question">
+            <label>1. На какой срок вы готовы вложить средства без необходимости их изъятия?</label>
+            <select id="q1">
+                <option value="1">До 1 года</option>
+                <option value="2">От 1 до 5 лет</option>
+                <option value="3">Более 5 лет</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>2. Какой опыт в инвестициях у вас уже есть?</label>
+            <select id="q2">
+                <option value="1">Только банковские вклады и накопительные счета</option>
+                <option value="2">Покупал облигации или паи фондов</option>
+                <option value="3">Активно инвестирую в акции</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>3. Как вы поступите, если стоимость вашего портфеля снизится на 20% за месяц?</label>
+            <select id="q3">
+                <option value="1">Срочно продам все активы, чтобы избежать больших потерь</option>
+                <option value="2">Не буду ничего делать и пережду падение рынка</option>
+                <option value="3">Докупилю подешевевшие активы по выгодной цене</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>4. Какая финансовая цель для вас в приоритете?</label>
+            <select id="q4">
+                <option value="1">Гарантированно сохранить деньги от инфляции</option>
+                <option value="2">Сбалансированный рост капитала при умеренном риске</option>
+                <option value="3">Максимальная доходность на долгосрочном горизонте</option>
+            </select>
+        </div>
+        <button onclick="calcRisk()">Узнать мой риск-профиль</button>
+        <div id="riskResult" class="result-box"></div>
+    </section>
+
+</div>
+
+<footer>
+    Индивидуальный учебный проект ученика 10Б класса МБОУ «Лицей №129» Семенова Артёма Романовича • Барнаул, 2027
+</footer>
+
+<script>
+    function formatRub(num) {
+        return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' руб.';
+    }
+
+    function calcBudget() {
+        const inc = parseFloat(document.getElementById('income').value);
+        if (isNaN(inc) || inc <= 0) return alert('Введите корректный доход!');
+        const needs = inc * 0.5;
+        const wants = inc * 0.3;
+        const goals = inc * 0.2;
+        const res = document.getElementById('budgetResult');
+        res.style.display = 'block';
+        res.innerHTML = `
+            <strong>Рекомендуемое распределение бюджета:</strong><br>
+            • 50% Обязательные нужды: <strong>${formatRub(needs)}</strong><br>
+            • 30% Желания и переменные расходы: <strong>${formatRub(wants)}</strong><br>
+            • 20% Финансовые цели (накопления и инвестиции): <strong>${formatRub(goals)}</strong><br><br>
